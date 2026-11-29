@@ -57,7 +57,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a135627.main := by
   have hdouble : (2 : ℕ) ^ k * 2 ≡ 2 [MOD q] := by
     simpa using hpower.mul_right 2
   have hmersenne : mersenne (k + 1) ≡ 1 [MOD q] := by
-    have hleft : 1 ≤ (2 : ℕ) ^ k * 2 := by positivity
+    have hleft : 0 < (2 : ℕ) ^ k * 2 := by positivity
     have hright : 1 ≤ (2 : ℕ) := by decide
     have hsub := hdouble.sub hleft hright (Nat.ModEq.refl 1)
     simpa [mersenne, pow_succ] using hsub
